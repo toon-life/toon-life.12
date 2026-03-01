@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Toon Creator</title>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    display:flex;
+    background:#f4f4f4;
+}
+#panel{
+    width:300px;
+    background:white;
+    padding:15px;
+    overflow-y:auto;
+    height:100vh;
+    box-shadow:2px 0 10px rgba(0,0,0,0.1);
+}
+#character-area{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+#character{
+    position:relative;
+    width:300px;
+    height:500px;
+}
+.layer{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+button{
+    margin:3px;
+    padding:5px 8px;
+    cursor:pointer;
+}
+.premium{
+    background:gold;
+}
+.locked{
+    opacity:0.4;
+}
+h3{
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="panel">
+
+<h2>Toon Creator</h2>
+
+<h3>Base</h3>
+<button onclick="setBase('girl')">Girl</button>
+<button onclick="setBase('boy')">Boy</button>
+
+<h3>Hair</h3>
+<button onclick="setHair('hair1')">Style 1</button>
+<button onclick="setHair('hair2')">Style 2</button>
+<button class="premium locked" onclick="premiumHair()">Premium Hair</button>
+
+<h3>Clothes</h3>
+<button onclick="setClothes('dress')">Dress</button>
+<button onclick="setClothes('shirt')">Shirt</button>
+<button class="premium locked" onclick="premiumClothes()">Premium Outfit</button>
+
+<h3>Eyes</h3>
+<button onclick="setEyes('eyes1')">Normal</button>
+<button onclick="setEyes('eyes2')">Cute</button>
+
+<h3>Skin Tone</h3>
+<button onclick="setSkin('#f1c27d')">Light</button>
+<button onclick="setSkin('#e0ac69')">Medium</button>
+<button onclick="setSkin('#c68642')">Tan</button>
+<button class="premium locked" onclick="premiumSkin()">Realistic Tone</button>
+
+<h3>Accessories</h3>
+<button onclick="setAccessory('glasses')">Glasses</button>
+<button onclick="setAccessory('none')">Remove</button>
+
+<h3>Fun</h3>
+<button onclick="randomize()">🎲 Random</button>
+<button onclick="downloadImage()">⬇ Download PNG</button>
+
+<h3>Premium</h3>
+<button onclick="unlockPremium()">Unlock Premium (Demo)</button>
+
+</div>
+
+<div id="character-area">
+<div id="character">
+
+<!-- Base -->
+<div id="base" class="layer" style="background:pink; border-radius:150px 150px 0 0;"></div>
+
+<!-- Skin -->
+<div id="skin" class="layer" style="background:#f1c27d; border-radius:150px;"></div>
+
+<!-- Eyes -->
+<div id="eyes" class="layer" style="display:flex; justify-content:center; align-items:center; font-size:40px;">👀</div>
+
+<!-- Hair -->
+<div id="hair" class="layer" style="font-size:120px; text-align:center;">💇‍♀️</div>
+
+<!-- Clothes -->
+<div id="clothes" class="layer" style="font-size:120px; text-align:center; margin-top:200px;">👗</div>
+
+<!-- Accessory -->
+<div id="accessory" class="layer" style="font-size:80px; text-align:center;"> </div>
+
+</div>
+</div>
+
+<script>
+
+let premiumUnlocked = false;
+
+function setBase(type){
+    if(type==="girl"){
+        document.getElementById("base").style.background="pink";
+    }else{
+        document.getElementById("base").style.background="lightblue";
+    }
+}
+
+function setHair(style){
+    if(style==="hair1"){
+        document.getElementById("hair").innerHTML="💇‍♀️";
+    }else{
+        document.getElementById("hair").innerHTML="🧑‍🦱";
+    }
+}
+
+function premiumHair(){
+    if(!premiumUnlocked){
+        alert("Unlock Premium First!");
+        return;
+    }
+    document.getElementById("hair").innerHTML="👩‍🎤";
+}
+
+function setClothes(type){
+    if(type==="dress"){
+        document.getElementById("clothes").innerHTML="👗";
+    }else{
+        document.getElementById("clothes").innerHTML="👕";
+    }
+}
+
+function premiumClothes(){
+    if(!premiumUnlocked){
+        alert("Unlock Premium First!");
+        return;
+    }
+    document.getElementById("clothes").innerHTML="🧥";
+}
+
+function setEyes(type){
+    if(type==="eyes1"){
+        document.getElementById("eyes").innerHTML="👀";
+    }else{
+        document.getElementById("eyes").innerHTML="😊";
+    }
+}
+
+function setSkin(color){
+    document.getElementById("skin").style.background=color;
+}
+
+function premiumSkin(){
+    if(!premiumUnlocked){
+        alert("Unlock Premium First!");
+        return;
+    }
+    document.getElementById("skin").style.background="#8d5524";
+}
+
+function setAccessory(type){
+    if(type==="glasses"){
+        document.getElementById("accessory").innerHTML="🕶";
+    }else{
+        document.getElementById("accessory").innerHTML="";
+    }
+}
+
+function randomize(){
+    const hairs=["💇‍♀️","🧑‍🦱","👩‍🎤"];
+    const clothes=["👗","👕","🧥"];
+    const eyes=["👀","😊"];
+    const skins=["#f1c27d","#e0ac69","#c68642"];
+    
+    document.getElementById("hair").innerHTML=hairs[Math.floor(Math.random()*hairs.length)];
+    document.getElementById("clothes").innerHTML=clothes[Math.floor(Math.random()*clothes.length)];
+    document.getElementById("eyes").innerHTML=eyes[Math.floor(Math.random()*eyes.length)];
+    document.getElementById("skin").style.background=skins[Math.floor(Math.random()*skins.length)];
+}
+
+function downloadImage(){
+    html2canvas(document.querySelector("#character")).then(canvas=>{
+        let link=document.createElement("a");
+        link.download="my_character.png";
+        link.href=canvas.toDataURL();
+        link.click();
+    });
+}
+
+function unlockPremium(){
+    premiumUnlocked=true;
+    alert("Premium Unlocked (Demo)");
+}
+
+</script>
+
+</body>
+</html>
